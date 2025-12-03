@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Arabic Section Notice</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to bottom, #87CEFA, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      text-align: center;
+      background: #fff8e7;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      max-width: 600px;
+      position: relative;
+    }
+    h2 {
+      color: #ff6600;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #333;
+    }
+    .buttons {
+      margin-top: 30px;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px 30px;
+      margin: 0 15px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    .next {
+      background-color: #ff9933;
+      color: white;
+    }
+    .back {
+      background-color: #3399ff;
+      color: white;
+    }
+    /* استخدم نفس الكلاسات اللي عندك في باقي الصفحات */
+    .top-buttons {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+    .home-btn {
+      background-color: #44cc44;
+      color: white;
+      font-size: 16px;
+      padding: 8px 15px;
+      border-radius: 20px;
+      margin-left: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .mute-btn {
+      background-color: #ff4444;
+      color: white;
+      font-size: 16px;
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-buttons">
+      <button class="home-btn" onclick="goHome()">🏠 Home</button>
+      <button class="mute-btn" onclick="stopVoice()">🔇 Mute</button>
+    </div>
+    <h2>Notice / تنبيه</h2>
+    <p><strong>English:</strong><br>
+       Please note that this section is not yet complete.<br>
+       To continue, click "Next". To return to the menu, click "Back".</p>
+    <p><strong>العربية:</strong><br>
+       يرجى العلم أنه لم يتم الانتهاء من هذا الفصل.<br>
+       للمتابعة اضغط "التالي". للرجوع إلى القائمة اضغط "السابق".</p>
+    <div class="buttons">
+      <button class="back" onclick="goBack()">السابق / Back</button>
+      <button class="next" onclick="goNext()">التالي / Next</button>
+    </div>
+  </div>
+
+  <script>
+    let msg;
+
+    window.onload = function() {
+      msg = new SpeechSynthesisUtterance(
+        "Please note that this section is not yet complete. To continue, click Next. To return to the menu, click Back."
+      );
+      msg.lang = "en-US";
+      msg.rate = 1;
+      window.speechSynthesis.speak(msg);
+    };
+
+    function stopVoice() {
+      window.speechSynthesis.cancel();
+    }
+
+    function goNext() {
+      stopVoice(); // وقف الصوت
+      window.location.href = "arabic.html"; // اربط بصفحة الحيوانات
+    }
+
+    function goBack() {
+      stopVoice(); // وقف الصوت
+      window.location.href = "index.html"; // اربط بصفحة الاندكس الرئيسية
+    }
+
+    function goHome() {
+      stopVoice(); // وقف الصوت
+      window.location.href = "index.html"; // نفس صفحة الهوم
+    }
+  </script>
+</body>
+</html>

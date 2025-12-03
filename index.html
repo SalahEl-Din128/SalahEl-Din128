@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kids Learning Site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      height: 100vh;
+      width: 100vw;
+      background: url('main.jpg') no-repeat center center;
+      background-size: cover;
+    }
+    .box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: #fff;
+      text-decoration: none;
+      background: rgba(0,0,0,0.3); /* طبقة شفافة فوق الخلفية */
+      transition: background 0.3s ease;
+    }
+    .box:hover {
+      background: rgba(0,0,0,0.6); /* يغمق عند المرور */
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="animals.html" class="box">Animals</a>
+    <a href="numbers.html" class="box">Numbers</a>
+    <a href="english.html" class="box">English Letters</a>
+    <a href="alert.html" class="box">Arabic Letters</a>
+  </div>
+</body>
+</html>

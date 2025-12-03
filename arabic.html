@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Arabic Alphabet Presentation (Text)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Font Awesome للأيقونات -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      direction: rtl;
+      font-family: "Noto Naskh Arabic", Tahoma, Arial, sans-serif;
+    }
+
+    .slide {
+      color: #fff;
+      font-size: 80px;
+      text-align: center;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      height: 100%;
+      width: 50%;
+      cursor: pointer;
+    }
+    .left { left: 0; }
+    .right { right: 0; }
+
+    /* زرار الهوم والميوت */
+    .home-btn, .mute-btn {
+      position: fixed;
+      top: 20px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 22px;
+      text-decoration: none;
+      color: #000;
+      z-index: 10;
+      box-shadow: 0 0 10px rgba(255,255,255,0.7);
+      transition: transform 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+    .home-btn { left: 20px; }
+    .mute-btn { right: 20px; }
+
+    .home-btn:hover, .mute-btn:hover {
+      transform: scale(1.2) rotate(10deg);
+      background: #fff;
+      color: #0077cc;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- زرار الهوم -->
+  <a href="index.html" class="home-btn"><i class="fas fa-home"></i></a>
+
+  <!-- زرار الميوت -->
+  <button id="muteBtn" class="mute-btn"><i class="fas fa-volume-up"></i></button>
+
+  <!-- النص -->
+  <div id="slide" class="slide">أ أرنب</div>
+
+  <!-- مناطق الضغط -->
+  <div class="overlay left" onclick="prevSlide()"></div>
+  <div class="overlay right" onclick="nextSlide()"></div>
+
+  <script>
+    const phrases = [
+      "أ أرنب","ب بطة","ت تفاح","ث ثعلب","ج جمل","ح حصان","خ خروف",
+      "د دجاجة","ذ ذئب","ر رجل","ز زرافة","س سمكة","ش شمس","ص صقر",
+      "ض ضفدع","ط طائرة","ظ ظرف","ع علم","غ غزال","ف فاكهة","ق قطة",
+      "ك كتاب","ل ليمون","م موز","ن نحل","هـ هاتف","و وردة","ي يد"
+    ];
+
+    let current = 0;
+    let isMuted = false;
+
+    function speakText(text) {
+      if (isMuted) return;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ar-SA"; // نطق بالعربي
+      utterance.rate = 0.8;     // سرعة أبطأ
+      speechSynthesis.speak(utterance);
+    }
+
+    function updateSlide() {
+      document.getElementById("slide").textContent = phrases[current];
+      speakText(phrases[current]);
+    }
+
+    function nextSlide() {
+      current++;
+      if (current >= phrases.length) current = 0;
+      updateSlide();
+    }
+
+    function prevSlide() {
+      current--;
+      if (current < 0) current = phrases.length - 1;
+      updateSlide();
+    }
+
+    // زرار الميوت
+    document.getElementById("muteBtn").onclick = function() {
+      isMuted = !isMuted;
+      if (isMuted) {
+        speechSynthesis.cancel();
+        this.innerHTML = '<i class="fas fa-volume-mute"></i>';
+      } else {
+        this.innerHTML = '<i class="fas fa-volume-up"></i>';
+      }
+    };
+
+    // ملء الشاشة
+    function enterFullscreen() {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen();
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      else if (el.msRequestFullscreen) el.msRequestFullscreen();
+    }
+
+    window.onload = () => {
+      enterFullscreen();
+      updateSlide();
+    };
+  </script>
+</body>
+</html>

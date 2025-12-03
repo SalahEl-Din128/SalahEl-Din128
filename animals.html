@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Animals Presentation with Voice + Mute</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: #000;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .overlay {
+      position: fixed;
+      top: 0;
+      height: 100%;
+      width: 50%;
+      cursor: pointer;
+    }
+    .left { left: 0; }
+    .right { right: 0; }
+
+    .home-btn, .mute-btn {
+      position: fixed;
+      top: 20px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 22px;
+      text-decoration: none;
+      color: #000;
+      z-index: 10;
+      box-shadow: 0 0 10px rgba(255,255,255,0.7);
+      transition: transform 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+    .home-btn { left: 20px; }
+    .mute-btn { right: 20px; }
+
+    .home-btn:hover, .mute-btn:hover {
+      transform: scale(1.2) rotate(10deg);
+      background: #fff;
+      color: #0077cc;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="home-btn"><i class="fas fa-home"></i></a>
+  <button id="muteBtn" class="mute-btn"><i class="fas fa-volume-up"></i></button>
+
+  <img id="slide" src="1.jpg" alt="Lion">
+
+  <div class="overlay left" onclick="prevImage()"></div>
+  <div class="overlay right" onclick="nextImage()"></div>
+
+  <script>
+    // الصور من 1 لحد 50 مع استثناء 46 و48 و49
+    const images = [];
+    for (let i = 1; i <= 50; i++) {
+      if (![46, 48, 49].includes(i)) {
+        images.push(i + ".jpg");
+      }
+    }
+
+    const animalNames = [
+      { en: "Lion", ar: "أسد" },{ en: "Tiger", ar: "نمر" },{ en: "Elephant", ar: "فيل" },
+      { en: "Giraffe", ar: "زرافة" },{ en: "Monkey", ar: "قرد" },{ en: "Bear", ar: "دب" },
+      { en: "Horse", ar: "حصان" },{ en: "Donkey", ar: "حمار" },{ en: "Camel", ar: "جمل" },
+      { en: "Deer", ar: "غزال" },{ en: "Rabbit", ar: "أرنب" },{ en: "Dog", ar: "كلب" },
+      { en: "Cat", ar: "قطة" },{ en: "Sheep", ar: "خروف" },{ en: "Cow", ar: "بقرة" },
+      { en: "Goat", ar: "ماعز" },{ en: "Chicken", ar: "دجاجة" },{ en: "Rooster", ar: "ديك" },
+      { en: "Duck", ar: "بطة" },{ en: "Goose", ar: "وزة" },{ en: "Fox", ar: "ثعلب" },
+      { en: "Frog", ar: "ضفدع" },{ en: "Turtle", ar: "سلحفاة" },{ en: "Crocodile", ar: "تمساح" },
+      { en: "Eagle", ar: "نسر" },{ en: "Owl", ar: "بومة" },{ en: "Panther", ar: "ببر" },
+      { en: "Fish", ar: "سمكة" },{ en: "Dolphin", ar: "دولفين" },{ en: "Whale", ar: "حوت" },
+      { en: "Shark", ar: "قرش" },{ en: "Penguin", ar: "بطريق" },{ en: "Seal", ar: "فقمة" },
+      { en: "Hippopotamus", ar: "فرس النهر" },{ en: "Rhinoceros", ar: "وحيد القرن" },
+      { en: "Bee", ar: "نحلة" },{ en: "Butterfly", ar: "فراشة" },{ en: "Ant", ar: "نملة" },
+      { en: "Fly", ar: "ذبابة" },{ en: "Mosquito", ar: "بعوضة" },{ en: "Parrot", ar: "ببغاء" },
+      { en: "Turkey", ar: "ديك رومي" },{ en: "Peacock", ar: "طاووس" },{ en: "Ostrich", ar: "نعامة" },
+      { en: "Kangaroo", ar: "كنغر" },
+      // { en: "Alligator", ar: "تمساح بحري" },  <-- اتشال
+      { en: "Panda", ar: "باندا" },
+      // { en: "Bat", ar: "خفاش" },  <-- اتشال
+      // { en: "Grasshopper", ar: "جرادة" },  <-- اتشال
+      { en: "Snake", ar: "ثعبان" }
+    ];
+
+    let current = 0;
+    let isMuted = false;
+
+    function speakAnimal(name) {
+      if (isMuted) return;
+      const utterance = new SpeechSynthesisUtterance(name);
+      utterance.lang = "en-US";
+      utterance.rate = 0.7;
+      speechSynthesis.speak(utterance);
+    }
+
+    function nextImage() {
+      current++;
+      if (current >= images.length) current = 0;
+      document.getElementById("slide").src = images[current];
+      document.getElementById("slide").alt = animalNames[current].en + " - " + animalNames[current].ar;
+      speakAnimal(animalNames[current].en);
+    }
+
+    function prevImage() {
+      current--;
+      if (current < 0) current = images.length - 1;
+      document.getElementById("slide").src = images[current];
+      document.getElementById("slide").alt = animalNames[current].en + " - " + animalNames[current].ar;
+      speakAnimal(animalNames[current].en);
+    }
+
+    document.getElementById("muteBtn").onclick = function() {
+      isMuted = !isMuted;
+      if (isMuted) {
+        speechSynthesis.cancel();
+        this.innerHTML = '<i class="fas fa-volume-mute"></i>';
+      } else {
+        this.innerHTML = '<i class="fas fa-volume-up"></i>';
+      }
+    };
+
+    window.onload = () => {
+      document.documentElement.requestFullscreen().catch(err => {
+        console.log("Fullscreen error:", err);
+      });
+      speakAnimal(animalNames[0].en);
+    };
+  </script>
+</body>
+</html>
